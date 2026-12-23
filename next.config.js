@@ -5,9 +5,9 @@ module.exports = {
   // article pages at runtime with ERR_REQUIRE_ESM unless it is bundled.
   transpilePackages: ['react-syntax-highlighter'],
   env: {
-    // Canonical site URL used for Open Graph tags and the sitemap.
-    NEXT_PUBLIC_FRONT_END_DOMAIN:
-      process.env.NEXT_PUBLIC_FRONT_END_DOMAIN || 'https://krishnakishore.co.in'
+    // Canonical site URL used for Open Graph tags and the sitemap. Fixed here on
+    // purpose, so a deployment URL set in the host's env can't override it.
+    NEXT_PUBLIC_FRONT_END_DOMAIN: 'https://krishnakishore.co.in'
   },
   async rewrites() {
     // Serve the generated sitemap at the conventional location.
