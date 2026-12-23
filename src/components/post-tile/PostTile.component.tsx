@@ -87,8 +87,12 @@ const PostTile: React.FC<PostTileProps> = ({ post }) => {
             <div className="text-xs text-secondary font-black mt-2 mb-4">
               <div className="mb-1">
                 <span>{formatDate(post.published_timestamp)}</span>
-                <span className="px-2">•</span>
-                <span>15 mins</span>
+                {post.reading_time_minutes > 0 && (
+                  <>
+                    <span className="px-2">•</span>
+                    <span>{post.reading_time_minutes} min read</span>
+                  </>
+                )}
               </div>
               <div>
                 {post.tag_list &&
