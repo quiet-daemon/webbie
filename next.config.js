@@ -7,7 +7,10 @@ module.exports = {
   env: {
     // Canonical site URL used for Open Graph tags and the sitemap. Fixed here on
     // purpose, so a deployment URL set in the host's env can't override it.
-    NEXT_PUBLIC_FRONT_END_DOMAIN: 'https://krishnakishore.co.in'
+    NEXT_PUBLIC_FRONT_END_DOMAIN: 'https://krishnakishore.co.in',
+    // DEV.to username used for profile links.
+    NEXT_PUBLIC_DEV_TO_USERNAME:
+      process.env.NEXT_PUBLIC_DEV_TO_USERNAME
   },
   async rewrites() {
     // Serve the generated sitemap at the conventional location.

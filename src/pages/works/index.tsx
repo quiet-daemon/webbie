@@ -86,7 +86,7 @@ const WorksPage: React.FC<React.PropsWithChildren> = () => {
           },
           {
             name: 'DEV.to',
-            url: 'https://dev.to/quiet-daemon',
+            url: `https://dev.to/${process.env.NEXT_PUBLIC_DEV_TO_USERNAME}`,
             description: `I started writing here for better SEO and seems it did work out well. It has a lonely post with over <span class="text-secondary">2500</span> views.`
           }
         ]
