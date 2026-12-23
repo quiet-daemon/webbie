@@ -24,6 +24,27 @@ export default async (
   }
 };
 
+const MAX_RETRIES = 3;
+
+/**
+ * Fetches from DEV.to, retrying when rate limited or on a server error.
+ * Builds request every article at once, and a failure there is cached as a 404.
+ */
+async function fetchWithRetry(
+  url: string,
+  headers: Headers
+): Promise<Response> {
+  for (let attempt = 0; ; attempt++) {
+    const response = await fetch(url, { headers });
+    const retryable = response.status === 429 || response.status >= 500;
+    if (!retryable || attempt >= MAX_RETRIES) {
+      return response;
+    }
+    console.warn('DEV.to request failed, retrying:', response.status);
+    await new Promise((resolve) => setTimeout(resolve, 1000 * 2 ** attempt));
+  }
+}
+
 /**
  * Retrieves a list of articles from DEV.to for matching query params.
  * @param param of type {@link GetPostsProps}.
@@ -46,9 +67,7 @@ export async function getPostById(id: string): Promise<Post> {
 
   console.log(url);
 
-  const response = await fetch(url, {
-    headers
-  });
+  const response = await fetchWithRetry(url, headers);
   if (!response.ok) {
     throw new Error(`DEV.to request failed: ${response.status}`);
   }

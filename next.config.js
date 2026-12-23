@@ -1,6 +1,9 @@
 /** @type {import('next').NextConfig} */
 module.exports = {
   poweredByHeader: false,
+  // Its CommonJS build require()s the ESM-only `refractor`, which crashes the
+  // article pages at runtime with ERR_REQUIRE_ESM unless it is bundled.
+  transpilePackages: ['react-syntax-highlighter'],
   env: {
     // Canonical site URL used for Open Graph tags and the sitemap.
     NEXT_PUBLIC_FRONT_END_DOMAIN:
