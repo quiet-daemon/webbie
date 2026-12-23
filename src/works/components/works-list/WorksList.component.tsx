@@ -20,6 +20,11 @@ export interface Works {
    * Description of the work.
    */
   description: string;
+
+  /**
+   * Short facts shown under the name, e.g. language or date.
+   */
+  meta?: string[];
 }
 
 /**
@@ -94,12 +99,16 @@ const WorksList: React.FC<WorksListProps> = ({ description, works = [] }) => {
                 variants={sliderContentChildrenVariants}>
                 {work.name}
               </motion.a>
-              <motion.p
-                variants={sliderContentChildrenVariants}
-                dangerouslySetInnerHTML={{
-                  __html: work.description
-                }}
-              />
+              {work.meta?.length > 0 && (
+                <motion.div
+                  className="text-xs text-secondary font-black mb-1"
+                  variants={sliderContentChildrenVariants}>
+                  {work.meta.join(' • ')}
+                </motion.div>
+              )}
+              <motion.p variants={sliderContentChildrenVariants}>
+                {work.description}
+              </motion.p>
             </li>
           );
         })}
