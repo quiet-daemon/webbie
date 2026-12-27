@@ -1,4 +1,4 @@
-import { AnimatePresence, motion, useCycle } from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
 import React from 'react';
 
 import {
@@ -44,11 +44,12 @@ interface WorksSliderProps {
  * @param Param of type {@link WorksSliderProps}
  */
 const WorksSlider: React.FC<WorksSliderProps> = ({ items }) => {
-  const [item, cycleItem] = useCycle<WorkSliderItem>(...items);
+  const [index, setIndex] = React.useState(0);
   const [direction, setDirection] = React.useState(0);
+  const item = items[index];
 
-  const changeSlide = (direction) => {
-    cycleItem();
+  const changeSlide = (direction: 1 | -1) => {
+    setIndex((index) => (index + direction + items.length) % items.length);
     setDirection(direction);
   };
 
