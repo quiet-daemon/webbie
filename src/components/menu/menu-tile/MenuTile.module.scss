@@ -1,5 +1,11 @@
 .tile {
-  height: 50%;
+  height: 40%;
+
+  // With an odd number of tiles, the last one gets a slimmer row of its own.
+  &:last-child:nth-child(odd) {
+    width: 100%;
+    height: 20%;
+  }
 
   &:nth-child(2),
   &:nth-child(3) {

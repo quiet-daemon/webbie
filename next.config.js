@@ -1,3 +1,9 @@
+// The resume repo (github.com/quiet-daemon/resume) rebuilds this PDF and publishes
+// it to GitHub Pages on every push. Point at this exact file only: that repo also
+// builds a private version that must not be published.
+const RESUME_PDF_URL =
+  'https://quiet-daemon.github.io/resume/krishnakishore.pdf';
+
 /** @type {import('next').NextConfig} */
 module.exports = {
   poweredByHeader: false,
@@ -13,8 +19,12 @@ module.exports = {
       process.env.NEXT_PUBLIC_DEV_TO_USERNAME
   },
   async rewrites() {
-    // Serve the generated sitemap at the conventional location.
-    return [{ source: '/sitemap.xml', destination: '/api/sitemap' }];
+    return [
+      // Serve the generated sitemap at the conventional location.
+      { source: '/sitemap.xml', destination: '/api/sitemap' },
+      // Passed through instead of copied, so resume updates need no deploy here.
+      { source: '/resume.pdf', destination: RESUME_PDF_URL }
+    ];
   },
   async headers() {
     return [

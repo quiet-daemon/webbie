@@ -42,6 +42,15 @@ const Footer: React.FC<React.PropsWithChildren> = () => (
               </li>
               <li className="my-2">
                 <TrackLink
+                  href="/resume"
+                  label="Footer"
+                  value="resume"
+                  className="ul-hover-effect">
+                  Resume
+                </TrackLink>
+              </li>
+              <li className="my-2">
+                <TrackLink
                   href="/posts"
                   label="Footer"
                   value="posts"
