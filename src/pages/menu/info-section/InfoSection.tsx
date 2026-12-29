@@ -26,7 +26,8 @@ const lines = [
         <span className="text-secondary">works/</span>{' '}
         <span className="text-secondary">about/</span>{' '}
         <span className="text-secondary">nuggets/</span>{' '}
-        <span className="text-secondary">posts/</span>
+        <span className="text-secondary">posts/</span>{' '}
+        <span className="text-secondary">resume/</span>
       </>
     )
   }

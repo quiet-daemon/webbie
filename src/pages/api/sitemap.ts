@@ -29,6 +29,11 @@ export default async (
     });
 
     smStream.write({
+      url: `/resume`,
+      changefreq: 'monthly'
+    });
+
+    smStream.write({
       url: `/posts`,
       changefreq: 'daily'
     });

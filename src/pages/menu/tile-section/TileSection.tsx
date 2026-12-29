@@ -22,7 +22,7 @@ interface TileSectionProps {
  */
 const TileSection: React.FC<TileSectionProps> = ({ closeMenu, isOpen }) => {
   return (
-    <motion.div className="w-full lg:w-1/2 h-[70vh] min-h-[26rem] lg:min-h-0 lg:h-full shrink-0 flex flex-wrap">
+    <motion.div className="w-full lg:w-1/2 h-[85vh] min-h-[32rem] lg:min-h-0 lg:h-full shrink-0 flex flex-wrap">
       <MenuTile
         direction="bottom"
         title="Works"
@@ -56,6 +56,15 @@ const TileSection: React.FC<TileSectionProps> = ({ closeMenu, isOpen }) => {
         subTitle={'My ramblings about things that excite me.'}
         url="/posts"
         theme="primary"
+        onClick={closeMenu}
+        isOpen={isOpen}
+      />
+      <MenuTile
+        direction="top"
+        title="Resume"
+        subTitle={'My career so far.'}
+        url="/resume"
+        theme="secondary"
         onClick={closeMenu}
         isOpen={isOpen}
       />
